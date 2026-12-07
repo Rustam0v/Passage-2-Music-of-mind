@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS Reading — Earworms: The music we can't get out of our heads</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f5f6f8;--panel:#fff;--text:#30343b;--muted:#68717c;--accent:#d71920;
+  --line:#dfe2e7;--soft:#f7f8fa;--good:#eaf6ee;--goodline:#29965b;
+  --shadow:0 10px 30px #1822350b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font:14px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--text);background:var(--bg)}
+body:before{content:"";position:fixed;inset:0 auto 0 0;width:6px;background:linear-gradient(var(--accent) 0 67%,#858b94 67%);z-index:20}
+button,input,select{font:inherit}
+.topbar{height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 30px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.brand{font-size:18px;font-weight:800;color:var(--accent);letter-spacing:-.4px}
+.theme{border:1px solid var(--line);border-radius:9px;padding:8px 13px;background:var(--soft);color:var(--text);cursor:pointer;font-size:13px;font-weight:700}
+.layout{max-width:1700px;margin:auto;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(440px,.92fr);height:calc(100vh - 60px);background:var(--panel);box-shadow:var(--shadow)}
+.passage,.questions{overflow-y:auto;min-width:0;padding:26px clamp(20px,2.5vw,38px) 38px;scrollbar-gutter:stable}
+.passage{border-right:1px solid var(--line)}
+.kicker{font-size:11px;color:var(--muted);font-weight:750;letter-spacing:.07em;text-transform:uppercase;margin:0 0 12px}
+.passage-title{font-size:23px;line-height:1.3;color:var(--accent);margin:0 0 9px;letter-spacing:-.35px}
+.subtitle{font-size:14px;color:var(--muted);font-style:italic;margin:0 0 17px}
+.instruction{font-size:12px;color:var(--muted);margin:0 0 14px}
+.passage-content{font-size:14px;line-height:1.8}
+.passage-content p{margin:0 0 16px}
+.group{background:var(--soft);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;padding:16px;margin:0 0 16px}
+.group h2{font-size:16px;margin:0 0 4px}
+.group .instruction{margin-bottom:12px}
+.timer{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:12px;padding:13px 15px;margin-bottom:16px}
+.timer-head{display:flex;align-items:center;justify-content:space-between}
+.timer h2{font-size:14px;margin:0}
+.optional{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.clock{font-size:25px;font-weight:800;font-variant-numeric:tabular-nums;margin:4px 0 8px}
+.timer-controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.timer-controls label{font-size:11px;color:var(--muted)}
+.timer input{width:50px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);text-align:center}
+.btn{border:0;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:750;cursor:pointer}
+.primary{background:var(--accent);color:#fff}.secondary{background:#e9ebef;color:#303640}
+.question{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:12px;margin:8px 0}
+.qtitle{display:flex;gap:9px;align-items:flex-start;font-weight:650;line-height:1.5;margin-bottom:9px}
+.qnum{display:inline-flex;align-items:center;justify-content:center;flex:0 0 25px;height:24px;border-radius:8px;background:#fff0f1;color:var(--accent);font-size:12px;font-weight:800}
+.options{display:grid;gap:7px}
+.option{display:flex;align-items:flex-start;gap:9px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;cursor:pointer;background:var(--panel);font-size:12px;line-height:1.45;transition:border-color .15s,background .15s}
+.option:hover{border-color:#d58b91}
+.option:has(input:checked){border-color:var(--accent);background:#fff5f5;box-shadow:inset 3px 0 var(--accent)}
+.option input{accent-color:var(--accent);margin:2px 0 0;flex:0 0 auto}
+.word-list{border:1px dashed #aab5c4;border-radius:10px;padding:11px;background:var(--panel);margin:8px 0 13px;font-size:12px;line-height:1.8}
+.word-list strong{color:var(--accent);margin-right:5px}
+.word-bank{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}
+.word-chip{border:1px solid var(--line);border-radius:7px;padding:4px 8px;background:var(--soft);font-size:11px}
+.word-chip b{color:var(--accent);margin-right:4px}
+.summary-text{font-size:13px;line-height:2.35}
+.answer-select{border:1px solid #aab5c4;border-radius:7px;background:var(--panel);color:var(--text);padding:5px 7px;min-width:58px;font-weight:750;cursor:pointer;margin:0 3px;vertical-align:middle}
+.word-chip{font:inherit;display:inline-flex;align-items:center;gap:5px;cursor:grab;user-select:none;touch-action:manipulation;color:var(--text)}
+.word-chip b{color:var(--accent)}
+.word-chip.selected{border-color:var(--accent);background:#fff0f1;box-shadow:0 0 0 1px var(--accent) inset}
+.word-chip.used{opacity:.42;cursor:default}
+.word-chip.dragging{opacity:.35}
+.answer-slot{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;min-width:104px;max-width:100%;min-height:38px;padding:5px 9px;margin:2px 4px;border:1px dashed #8b9ab0;border-radius:8px;background:var(--panel);color:var(--muted);font-size:12px;font-weight:700;cursor:pointer;touch-action:manipulation}
+.answer-slot .slot-number{color:var(--accent);font-weight:800}
+.answer-slot.filled{border-style:solid;border-color:#9eacc0;color:var(--text);background:var(--panel)}
+.answer-slot.drag-over{border:2px dashed var(--goodline);background:var(--good)}
+.answer-slot .slot-value{overflow-wrap:anywhere}
+body.dark .word-chip.selected{background:#28191e;border-color:#ff6975}
+body.dark .answer-slot{background:#0e1217;color:var(--text)}
+
+.tf-question{padding:10px 0;border-bottom:1px solid var(--line)}
+.tf-question:last-child{border-bottom:0}
+.tf-line{display:flex;gap:9px;align-items:flex-start;font-size:13px;font-weight:650;line-height:1.5;margin-bottom:8px}
+.tf-options{display:flex;gap:7px;flex-wrap:wrap;padding-left:34px}
+.tf-option{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--panel);font-size:12px;cursor:pointer}
+.tf-option input{accent-color:var(--accent);margin:0}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.actions .btn{padding:12px}
+.results{display:none;margin-top:15px;border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--panel)}
+.results.show{display:block}
+.results h3{font-size:15px;margin:0 0 5px}
+.results p{font-size:12px;color:var(--muted);margin:0 0 10px}
+.response-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.response-item{font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:7px 9px}
+.score{font-size:25px;font-weight:850;margin:2px 0 5px;color:var(--accent);font-variant-numeric:tabular-nums}
+.response-item{display:flex;flex-direction:column;gap:3px}
+.response-status{font-weight:800}
+.response-detail{font-size:11px;color:var(--muted)}
+.response-item.is-correct{background:var(--good);border-color:var(--goodline)}
+.response-item.is-incorrect{background:var(--bad);border-color:var(--badline)}
+.response-item.is-correct .response-status{color:var(--goodline)}
+.response-item.is-incorrect .response-status{color:var(--badline)}
+
+.highlight-toolbar{display:none;position:fixed;z-index:30;left:50%;bottom:18px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);box-shadow:0 5px 20px #0002;border-radius:9px;padding:6px;gap:6px}
+.highlight-toolbar button{border:0;border-radius:6px;padding:7px 10px;font-size:11px;font-weight:750;cursor:pointer}
+.hl-yellow{background:#fff0a8;color:#382900}.hl-green{background:#bce8c9;color:#153d25}
+.highlight-yellow{background:#fff0a8!important;color:#382900!important;border-radius:3px;padding:0 1px}
+.highlight-green{background:#bce8c9!important;color:#153d25!important;border-radius:3px;padding:0 1px}
+.highlight-yellow *, .highlight-green *{color:inherit!important}
+.mobile-tabs{display:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+body.dark{color-scheme:dark;--bg:#080a0d;--panel:#101318;--text:#edf0f4;--muted:#a0a8b4;--line:#2b3039;--soft:#171b21;--shadow:0 10px 35px #0007}
+body.dark .topbar{background:#0d1014}
+body.dark .secondary{background:#303640;color:#f2f4f7}
+body.dark .option:has(input:checked){background:#28191e;border-color:#ff5965}
+body.dark .qnum{background:#351b20;color:#ff6975}
+body.dark .word-list{background:#11151a}
+body.dark .highlight-yellow,body.dark .highlight-yellow *{background:#fff0a8!important;color:#332600!important;text-shadow:none!important}
+body.dark .highlight-green,body.dark .highlight-green *{background:#bce8c9!important;color:#153d25!important;text-shadow:none!important}
+@media(max-width:900px){
+  html,body{height:100%;overflow:hidden}
+  body{overscroll-behavior:none}
+  .topbar{position:fixed;top:0;left:0;right:0;height:56px;padding:0 14px 0 20px}
+  .layout{position:fixed;top:56px;bottom:66px;left:0;right:0;height:auto;display:block;overflow:hidden;box-shadow:none}
+  .passage,.questions{position:absolute;inset:0;width:100%;height:100%;overflow-y:auto;padding:20px 17px 30px;display:none;border:0;scrollbar-gutter:stable;-webkit-overflow-scrolling:touch}
+  .passage.mobile-active,.questions.mobile-active{display:block;animation:panel-enter .18s ease-out}
+  @keyframes panel-enter{from{opacity:.88;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+  .passage-content{font-size:15.5px;line-height:1.8}
+  .questions{padding-top:15px}
+  .mobile-tabs{position:fixed;display:grid;grid-template-columns:1fr 1fr;gap:8px;left:0;right:0;bottom:0;z-index:15;padding:8px 12px calc(8px + env(safe-area-inset-bottom));min-height:66px;background:var(--panel);border-top:1px solid var(--line)}
+  .mobile-tab{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--text);font-weight:750;cursor:pointer}
+  .mobile-tab span{font-size:13px}.mobile-tab small{font-size:10px;color:var(--muted);font-weight:500}
+  .mobile-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .mobile-tab.active small{color:#fff}
+  body.dark .mobile-tabs{background:#0d1014}
+  .option,.tf-option{font-size:14px;min-height:42px}
+  .actions{grid-template-columns:1fr}
+}
+/* Mobile reading interface inspired by the supplied reference screenshot. */
+.mobile-practice-heading{display:none}
+@media(max-width:900px){
+  .topbar{
+    height:76px;
+    padding:env(safe-area-inset-top) 18px 0 24px;
+    box-shadow:0 2px 10px #1018280a;
+  }
+  .brand{font-size:22px;letter-spacing:-.6px}
+  .theme{font-size:14px;padding:11px 15px;border-radius:14px;min-height:48px}
+  .layout{top:76px;bottom:102px}
+  .passage,.questions{padding:28px 25px 42px}
+  .passage{border-left:6px solid var(--accent)}
+  .mobile-practice-heading{
+    display:block;
+    font-size:clamp(25px,6.2vw,32px);
+    line-height:1.16;
+    letter-spacing:-.9px;
+    font-weight:850;
+    margin:22px 0 25px;
+    color:var(--text);
+  }
+  .kicker{font-size:13px;letter-spacing:.02em;text-transform:none;margin-bottom:0}
+  .passage-title{font-size:clamp(27px,6.6vw,35px);line-height:1.18;margin:0 0 13px;letter-spacing:-.8px}
+  .subtitle{font-size:clamp(17px,4.4vw,21px);line-height:1.55;font-weight:650;margin:0 0 28px}
+  .instruction{font-size:15px;line-height:1.55;margin:0 0 27px}
+  .passage-content{font-size:17px;line-height:1.85;font-weight:520}
+  .passage-content p{margin:0 0 24px}
+  .mobile-tabs{
+    min-height:102px;
+    padding:10px 18px calc(10px + env(safe-area-inset-bottom));
+    gap:10px;
+    background:var(--panel);
+    box-shadow:0 -5px 20px #1018280c;
+  }
+  .mobile-tab{
+    min-height:76px;
+    border-radius:17px;
+    gap:3px;
+    font-weight:800;
+    box-shadow:0 1px 3px #1018280a;
+  }
+  .mobile-tab span{font-size:17px}
+  .mobile-tab small{font-size:12px}
+  .mobile-tab.active{
+    background:var(--accent);
+    color:#fff;
+    border-color:var(--accent);
+    box-shadow:0 5px 14px #d7192026;
+  }
+  .mobile-tab.active small{color:#fff}
+  .questions{padding-top:22px}
+  .group{padding:16px;margin-bottom:17px;border-radius:14px}
+  .group h2{font-size:18px}
+  .group .instruction{font-size:14px;margin-bottom:13px}
+  .question{padding:14px;margin:10px 0;border-radius:12px}
+  .qtitle{font-size:15px;line-height:1.55}
+  .option{font-size:14px;line-height:1.5;padding:12px;min-height:48px;border-radius:11px}
+  .word-list{padding:13px;border-radius:13px}
+  .word-chip{font-size:13px;padding:8px 10px;min-height:38px;border-radius:10px}
+  .summary-text{font-size:15px;line-height:2.25}
+  .answer-slot{min-height:42px;padding:7px 10px;font-size:13px}
+  .tf-line{font-size:15px;line-height:1.55}
+  .tf-option{font-size:13px;min-height:43px;padding:9px 11px;border-radius:10px}
+  .timer{padding:15px;border-radius:14px}
+  .timer h2{font-size:16px}
+  .clock{font-size:29px}
+}
+@media(max-width:560px){
+  body:before{width:4px}
+  .brand{font-size:20px}.theme{min-height:44px;padding:8px 11px;font-size:12px}
+  .passage,.questions{padding:24px 19px 34px}
+  .passage-title{font-size:28px}
+  .mobile-practice-heading{font-size:27px;margin:19px 0 22px}
+  .passage-content{font-size:16.5px;line-height:1.82}
+  .group{padding:13px}
+  .summary-text{font-size:13px;line-height:2.2}
+  .answer-select{min-width:54px}
+  .timer-controls{display:grid;grid-template-columns:auto minmax(42px,1fr) auto minmax(42px,1fr);align-items:center}
+  .timer-controls button{min-height:40px;width:100%}
+  #setTimer{grid-column:1/-1}
+  .tf-options{padding-left:0}
+  .tf-option{flex:1 1 auto;justify-content:center}
+  .response-list{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">IELTS Reading</div>
+  <button class="theme" id="themeToggle" type="button" aria-label="Switch colour theme">🌙 Night Mode</button>
+</header>
+
+<nav class="mobile-tabs" aria-label="Reading test sections">
+  <button type="button" class="mobile-tab active" id="showPassage" aria-controls="passagePanel" aria-selected="true"><span>Passage</span><small>Read the text</small></button>
+  <button type="button" class="mobile-tab" id="showQuestions" aria-controls="questionsPanel" aria-selected="false"><span>Questions</span><small><b id="answeredCount">0</b>/13 answered</small></button>
+</nav>
+
+<main class="layout">
+<section class="passage mobile-active" id="passagePanel">
+  <p class="kicker">Reading Passage 3 · Questions 1–13</p>
+  <h1 class="mobile-practice-heading">Academic Reading Practice</h1>
+  <h2 class="passage-title">Earworms: The music we can't get out of our heads</h2>
+  <p class="subtitle">Why songs get stuck in our minds, and what scientists have discovered about the phenomenon.</p>
+  <p class="instruction">You should spend about 20 minutes on Questions 1–13, which are based on Reading Passage 3 below.</p>
+  <article class="passage-content" id="passageText">
+    <p><b>A</b> Scientists investigate ‘earworms’, the music we can’t get out of our heads. Ever had a song stuck in your head, playing on an endless loop? Scientists call them ‘involuntary musical images’, or earworms, and a wave of new research is shining light on why they occur and what can be learned from them. Some researchers and cognitive psychologists are studying earworms to better understand how the brain works and the mysteries of the mind that are beyond our conscious control. The idea that we have full control over our thought processes is an illusion, says psychologist Lauren Stewart, who founded the master's program in music, mind and brain at Goldsmiths, University of London, UK, where recent research has taken place. Researchers haven't been able to watch what happens in the brain when earworms occur, because they happen unexpectedly. Much of what is known about them comes from surveys, questionnaires, diaries and lab experiments.</p>
+    <p><b>B</b> A Goldsmiths study published in the journal <i>Memory and Cognition</i> this year showed that the singing we hear in our heads tends to be true to actual recordings. Researchers had 17 volunteers tap to the beat of an earworm they heard during a four-day period while a device attached to their wrist recorded their movements. The tapping tempos were within 10% of the tempos of the original recordings. Another Goldsmiths study, published this year in <i>Consciousness and Cognition</i>, found that people who report hearing earworms often, and find them most intrusive, have slightly different brain structures, with more grey matter in areas associated with emotions.</p>
+    <p><b>C</b> Studies also show that the music in our heads often starts playing during times of ‘low cognitive load’, such as while showering, getting dressed, walking, or doing chores. Dr Stewart likens earworms to ‘sonic savers’ that keep the mind entertained while it is otherwise unoccupied. She and her colleagues tested that theory by having volunteers listen to songs and giving them various tasks afterwards. The volunteers who sat idly for the next five minutes were the most likely to report hearing the music in their heads. Dr Stewart observed that the more challenging the activity, the less likely the volunteers were to hear the music. Diary studies also show songs tend to match people’s moods and therefore they are not random. If you are energized and upbeat, an earworm that occurs is likely to be upbeat too.</p>
+    <p><b>D</b> Songs the brain fixates on are usually those it has been exposed to recently, surveys show, which is why tunes getting heavy radio play frequently top the earworm charts. Even tunes you may have heard but didn't pay attention to can worm their way into your subconscious, says Ira Hyman, a psychologist at Western Washington University in Bellingham, USA. In an unpublished study there, participants who listened to music while doing other tasks were more likely to report that the songs returned as earworms later on, compared with participants who simply listened.</p>
+    <p><b>E</b> Some earworms are just fragments of a song that repeat like a broken record. So, when the mind hits a part of a song it can't remember, it loops back rather than moving on. That could make an earworm even more entrenched, Dr Hyman says. According to a theory known as the Zeigarnik effect, named for a Soviet psychologist, Bluma Zeigarnik, unfinished thoughts and activities weigh on the mind more heavily than those that are completed, although experiments exposing students to interrupted songs have yielded mixed results.</p>
+    <p><b>F</b> Researchers say they can't pinpoint a spot in the brain where earworms live. Imaging studies by Andrea Haiper at Bucknell University in Lewisburg, USA, have shown that deliberately imagining music and actually listening to music activate many of the same neurological networks. Dr Haiper's earlier studies showed that when subjects listened to the first few notes of familiar music, areas in the right frontal and superior temporal portions of the brain became activated, along with the supplementary motor area at the top, which is typically involved in remembering sequences. When the same subjects listened to unfamiliar music and were asked to recall it, there was activity in the left frontal portions of the brain instead.</p>
+    <p><b>G</b> One factor that makes some songs stick might be repetition. ‘Repetition leads to familiarity which leads to anticipation, which is satisfied by hearing the song,’ says John Seabrook, author of <i>The Song Machine: Inside the Hit Factory</i>, about how producers pump pop songs full of ‘aural hooks’; the punchy melodic phrases designed to target the brain and leave it wanting more. The researchers are comparing the melodic structure of 100 often-mentioned songs with 100 similarly popular songs that weren't cited as earworms, to assess the difference. Songs with earworm potential appear to share certain features: a repeating pattern of ups and downs in pitch, and an irregular musical interval.</p>
+    <p><b>H</b> The researchers plan next to test their results in reverse, by playing snippets from songs of both the earworm and non-earworm variety for volunteers several times a day to see which ones get stuck. Dr Stewart and Haiper are now working together to recruit survey participants for a study looking at whether people at different stages of life experience earworms differently. ‘You can argue that older people might get them more often because they know more songs,’ Dr Haiper says. ‘But the few responses we have so far indicate that they have earworms less often. It could be that they don't play music as often as young people do.’</p>
+  </article>
+</section>
+
+<section class="questions" id="questionsPanel">
+  <div class="timer">
+    <div class="timer-head"><h2>Test timer</h2><span class="optional">Optional</span></div>
+    <div class="clock" id="clock" aria-live="off">20:00</div>
+    <div class="timer-controls">
+      <label for="mins">Min</label><input id="mins" type="number" min="0" max="180" value="20">
+      <label for="secs">Sec</label><input id="secs" type="number" min="0" max="59" value="0">
+      <button class="btn secondary" id="setTimer" type="button">Set</button>
+      <button class="btn primary" id="startTimer" type="button">Start</button>
+      <button class="btn secondary" id="pauseTimer" type="button">Pause</button>
+      <button class="btn secondary" id="resetTimer" type="button">Reset</button>
+    </div>
+  </div>
+
+  <section class="group">
+    <h2>Questions 1–4</h2>
+    <p class="instruction">The reading passage has eight paragraphs, A–H. Which paragraph contains the following information? Write the correct letter, A–H.</p>
+    <div id="matchingQuestions">
+      <div class="question"><div class="qtitle"><span class="qnum">1</span><span>a description of the characteristics common to songs with earworms</span></div><select class="answer-select" name="q1" aria-label="Answer to question 1"><option value="">Choose paragraph</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select></div>
+      <div class="question"><div class="qtitle"><span class="qnum">2</span><span>a justification for research into earworms</span></div><select class="answer-select" name="q2" aria-label="Answer to question 2"><option value="">Choose paragraph</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select></div>
+      <div class="question"><div class="qtitle"><span class="qnum">3</span><span>a description of the brain's reaction to known and unknown songs</span></div><select class="answer-select" name="q3" aria-label="Answer to question 3"><option value="">Choose paragraph</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select></div>
+      <div class="question"><div class="qtitle"><span class="qnum">4</span><span>details of proposed research into the frequency with which earworms occur in different age groups</span></div><select class="answer-select" name="q4" aria-label="Answer to question 4"><option value="">Choose paragraph</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option><option value="E">E</option><option value="F">F</option><option value="G">G</option><option value="H">H</option></select></div>
+    </div>
+  </section>
+  <section class="group">
+    <h2>Questions 5–8</h2>
+    <p class="instruction">Complete the summary below. Choose ONE WORD ONLY from the passage for each answer.</p>
+    <div class="question">
+      <div class="qtitle"><span class="qnum">5–8</span><span>Goldsmiths study</span></div>
+      <div class="summary-text">Researchers from Goldsmiths concluded that the music we imagine in our minds is quite similar to recordings. They proved this by asking volunteers to record the rhythm of music using a monitor on their
+        <input class="answer-select" type="text" name="q5" aria-label="Answer to question 5" placeholder="5" autocomplete="off">.
+        Further research has demonstrated that those who hear earworms more frequently have brains that may deal with
+        <input class="answer-select" type="text" name="q6" aria-label="Answer to question 6" placeholder="6" autocomplete="off"> differently from other people. Dr Stewart also believes that the brain is
+        <input class="answer-select" type="text" name="q7" aria-label="Answer to question 7" placeholder="7" autocomplete="off"> when earworms occur, when it is not focused on a task. In fact, a reduction in the occurrence of earworms was found to be directly related to how
+        <input class="answer-select" type="text" name="q8" aria-label="Answer to question 8" placeholder="8" autocomplete="off"> the task was. Interestingly, volunteers' diaries revealed that the songs they heard inside their head reflected their moods, so the choice of music is not accidental.
+      </div>
+    </div>
+  </section>
+  <section class="group">
+    <h2>Questions 9–13</h2>
+    <p class="instruction">Look at the following statements and the list of researchers below. Match each statement with the correct person, A, B, C or D. You may use any letter more than once.</p>
+    <div class="word-list"><strong>List of Researchers</strong><div class="word-bank" style="display:grid;grid-template-columns:1fr;gap:3px">
+      <span>A — Lauren Stewart</span><span>B — Ira Hyman</span><span>C — Andrea Haiper</span><span>D — John Seabrook</span>
+    </div></div>
+    <div id="researcherQuestions">
+      <div class="question"><div class="qtitle"><span class="qnum">9</span><span>Some musicians create music that is intentionally memorable.</span></div><select class="answer-select" name="q9" aria-label="Answer to question 9"><option value="">Choose researcher</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div>
+      <div class="question"><div class="qtitle"><span class="qnum">10</span><span>People are unable to completely regulate how they think.</span></div><select class="answer-select" name="q10" aria-label="Answer to question 10"><option value="">Choose researcher</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div>
+      <div class="question"><div class="qtitle"><span class="qnum">11</span><span>We can remember songs without knowing that we have heard them.</span></div><select class="answer-select" name="q11" aria-label="Answer to question 11"><option value="">Choose researcher</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div>
+      <div class="question"><div class="qtitle"><span class="qnum">12</span><span>Thinking about music has a similar effect on the brain to hearing music.</span></div><select class="answer-select" name="q12" aria-label="Answer to question 12"><option value="">Choose researcher</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div>
+      <div class="question"><div class="qtitle"><span class="qnum">13</span><span>Earworms are more persistent when only a short section of the song is constantly replayed.</span></div><select class="answer-select" name="q13" aria-label="Answer to question 13"><option value="">Choose researcher</option><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select></div>
+    </div>
+  </section>
+  <div class="actions">
+    <button class="btn primary" id="submit" type="button">Review responses</button>
+    <button class="btn secondary" id="resetTest" type="button">Reset test</button>
+  </div>
+  <div class="results" id="results" aria-live="polite"></div>
+</section>
+</main>
+
+<div class="highlight-toolbar" id="highlightToolbar" role="toolbar" aria-label="Passage highlighting">
+  <button class="hl-yellow" id="yellowHighlight" type="button">Yellow highlight</button>
+  <button class="hl-green" id="greenHighlight" type="button">Green highlight</button>
+</div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const questionNames = Array.from({length:13}, (_,i) => `q${i+1}`)
+  const passage = $('passagePanel'), questions = $('questionsPanel');
+  const tabs = {passage:$('showPassage'), questions:$('showQuestions')};
+
+  function switchPanel(which) {
+    passage.classList.toggle('mobile-active', which === 'passage');
+    questions.classList.toggle('mobile-active', which === 'questions');
+    tabs.passage.classList.toggle('active', which === 'passage');
+    tabs.questions.classList.toggle('active', which === 'questions');
+    tabs.passage.setAttribute('aria-selected', String(which === 'passage'));
+    tabs.questions.setAttribute('aria-selected', String(which === 'questions'));
+  }
+  tabs.passage.addEventListener('click', () => switchPanel('passage'));
+  tabs.questions.addEventListener('click', () => switchPanel('questions'));
+
+  // Mobile horizontal swipe navigation, like a native tabbed app.
+  // Vertical scrolling remains native; controls and drag targets are excluded.
+  let swipeStartX = 0;
+  let swipeStartY = 0;
+  let swipeStartTarget = null;
+  let swipeTracking = false;
+  const swipeSurface = $('layout') || document.querySelector('.layout');
+  const swipeIgnore = 'button, a, input, select, textarea, label, .word-chip, .answer-slot, .highlight-toolbar';
+
+  swipeSurface.addEventListener('touchstart', event => {
+    if (window.matchMedia('(min-width: 901px)').matches || event.touches.length !== 1) {
+      swipeTracking = false;
+      return;
+    }
+    const target = event.target;
+    if (target.closest(swipeIgnore)) {
+      swipeTracking = false;
+      return;
+    }
+    const touch = event.touches[0];
+    swipeStartX = touch.clientX;
+    swipeStartY = touch.clientY;
+    swipeStartTarget = target;
+    swipeTracking = true;
+  }, {passive:true});
+
+  swipeSurface.addEventListener('touchend', event => {
+    if (!swipeTracking || !event.changedTouches.length) return;
+    swipeTracking = false;
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - swipeStartX;
+    const dy = touch.clientY - swipeStartY;
+    const horizontalSwipe = Math.abs(dx) >= 65 && Math.abs(dx) > Math.abs(dy) * 1.25;
+    if (!horizontalSwipe || window.matchMedia('(min-width: 901px)').matches) return;
+
+    const activePanel = passage.classList.contains('mobile-active') ? 'passage' : 'questions';
+    if (dx < 0 && activePanel === 'passage') switchPanel('questions');
+    else if (dx > 0 && activePanel === 'questions') switchPanel('passage');
+  }, {passive:true});
+
+  swipeSurface.addEventListener('touchcancel', () => {
+    swipeTracking = false;
+  }, {passive:true});
+
+  function updateAnswered() {
+    const count = questionNames.filter(name => {
+      return !!document.querySelector(`[name="${name}"]`)?.value?.trim();
+    }).length;
+    $('answeredCount').textContent = count;
+  }
+  document.querySelectorAll('input[type=radio],select.answer-select,input.answer-select').forEach(el => { el.addEventListener('change', updateAnswered); el.addEventListener('input', updateAnswered); });
+
+  // Theme changes preserve all test state.
+  $('themeToggle').addEventListener('click', () => {
+    const dark = document.body.classList.toggle('dark');
+    $('themeToggle').textContent = dark ? '☀️ Light Mode' : '🌙 Night Mode';
+    $('themeToggle').setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to night mode');
+  });
+
+  // Countdown timer: only one interval can run at a time.
+  let remaining = 20 * 60, initial = remaining, timerId = null;
+  const clock = $('clock');
+  function renderClock() {
+    clock.textContent = `${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;
+  }
+  function stopTimer(){ if(timerId !== null){clearInterval(timerId);timerId=null;} }
+  function setFromInputs(){
+    stopTimer();
+    const mins = Math.max(0,Math.min(180,Number($('mins').value)||0));
+    const secs = Math.max(0,Math.min(59,Number($('secs').value)||0));
+    remaining = mins*60+secs; initial = remaining; renderClock();
+  }
+  $('setTimer').addEventListener('click',setFromInputs);
+  $('startTimer').addEventListener('click',()=>{
+    if(timerId !== null || remaining <= 0) return;
+    timerId = setInterval(()=>{
+      remaining = Math.max(0,remaining-1); renderClock();
+      if(remaining === 0){stopTimer();clock.textContent='00:00';}
+    },1000);
+  });
+  $('pauseTimer').addEventListener('click',stopTimer);
+  $('resetTimer').addEventListener('click',()=>{stopTimer();remaining=initial;renderClock();});
+  renderClock();
+
+  // Selection-based passage highlighting. Highlight text is explicitly dark on pale colours in both themes.
+  let savedRange = null;
+  const toolbar = $('highlightToolbar');
+  $('passageText').addEventListener('mouseup',()=>{
+    const selection = window.getSelection();
+    if(selection && !selection.isCollapsed && $('passageText').contains(selection.anchorNode) && $('passageText').contains(selection.focusNode)){
+      savedRange = selection.getRangeAt(0).cloneRange();
+      toolbar.style.display='flex';
+    } else { toolbar.style.display='none'; }
+  });
+  $('passageText').addEventListener('touchend',()=>{
+    setTimeout(()=>{
+      const selection=window.getSelection();
+      if(selection && !selection.isCollapsed && $('passageText').contains(selection.anchorNode)){
+        savedRange=selection.getRangeAt(0).cloneRange();toolbar.style.display='flex';
+      }
+    },80);
+  });
+  function applyHighlight(cls){
+    if(!savedRange || savedRange.collapsed) return;
+
+    // Wrap selected text nodes separately. Do not extract a multi-paragraph
+    // fragment into one inline span: that can restructure and hide block text.
+    const range = savedRange.cloneRange();
+    const walker = document.createTreeWalker(
+      $('passageText'),
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode(node) {
+          if (!node.nodeValue || !node.nodeValue.length) return NodeFilter.FILTER_REJECT;
+          try {
+            return range.intersectsNode(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+          } catch (_) {
+            return NodeFilter.FILTER_REJECT;
+          }
+        }
+      }
+    );
+
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    // Reverse order keeps text offsets stable as individual nodes are split.
+    for (let i = nodes.length - 1; i >= 0; i--) {
+      const node = nodes[i];
+      const start = range.startContainer === node ? range.startOffset : 0;
+      const end = range.endContainer === node ? range.endOffset : node.nodeValue.length;
+      if (end <= start) continue;
+
+      try {
+        const selected = node.splitText(start);
+        selected.splitText(end - start);
+        const mark = document.createElement('span');
+        mark.className = cls;
+        selected.parentNode.insertBefore(mark, selected);
+        mark.appendChild(selected);
+      } catch (_) {
+        // Preserve the original content if an individual segment cannot be wrapped.
+      }
+    }
+
+    window.getSelection()?.removeAllRanges();
+    savedRange = null;
+    toolbar.style.display = 'none';
+  }
+  $('yellowHighlight').addEventListener('click',()=>applyHighlight('highlight-yellow'));
+  $('greenHighlight').addEventListener('click',()=>applyHighlight('highlight-green'));
+  $('passageText').addEventListener('click',e=>{
+    const mark=e.target.closest('.highlight-yellow,.highlight-green');
+    if(mark){const parent=mark.parentNode;while(mark.firstChild)parent.insertBefore(mark.firstChild,mark);mark.remove();parent.normalize();}
+  });
+  document.addEventListener('mousedown',e=>{if(!toolbar.contains(e.target) && !passage.contains(e.target))toolbar.style.display='none';});
+
+  // Answer key for the earworms passage.
+  const answerKey = {
+    q1:'G', q2:'E', q3:'F', q4:'H',
+    q5:'wrist', q6:'emotions', q7:'unoccupied', q8:'challenging',
+    q9:'D', q10:'A', q11:'B', q12:'C', q13:'B'
+  };
+
+  $('submit').addEventListener('click',()=>{
+    const responses = questionNames.map(name=>{
+      const control=document.querySelector(`[name="${name}"]`);
+      const value=control ? control.value.trim() : '';
+      const normalized = ['q5','q6','q7','q8'].includes(name)
+        ? value.toLowerCase().replace(/[.,!?]$/,'')
+        : value.toUpperCase();
+      return {name,value,normalized,correct:answerKey[name]};
+    });
+    const answered=responses.filter(x=>x.value!=='').length;
+    const correct=responses.filter(x=>x.normalized===x.correct.toUpperCase()).length;
+    const percentage=Math.round(correct/13*100);
+    const results=$('results');
+    results.replaceChildren();
+    const heading=document.createElement('h3');heading.textContent='Your results';
+    const score=document.createElement('div');score.className='score';
+    score.textContent=`${correct} / 13 (${percentage}%)`;
+    const note=document.createElement('p');
+    note.textContent=`You answered ${answered} of 13 questions. Review each response below; unanswered questions are included.`;
+    const list=document.createElement('div');list.className='response-list';
+    responses.forEach(({name,value,normalized,correct:correctAnswer})=>{
+      const isCorrect=normalized===correctAnswer.toUpperCase();
+      const item=document.createElement('div');
+      item.className=`response-item ${isCorrect?'is-correct':'is-incorrect'}`;
+      const title=document.createElement('strong');
+      title.textContent=`${name.toUpperCase().replace('Q','Question ')} `;
+      const status=document.createElement('span');status.className='response-status';
+      status.textContent=isCorrect?'✓ Correct':(value?'✕ Incorrect':'— Unanswered');
+      const detail=document.createElement('div');detail.className='response-detail';
+      detail.textContent=`Your answer: ${value || '—'} · Correct answer: ${correctAnswer}`;
+      item.append(title,status,detail);list.appendChild(item);
+    });
+    results.append(heading,score,note,list);
+    results.classList.add('show');
+    results.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+
+  $('resetTest').addEventListener('click',()=>{
+    if(!confirm('Reset all answers, highlights, and results?')) return;
+    document.querySelectorAll('input[type=radio]').forEach(el=>el.checked=false);
+    document.querySelectorAll('select.answer-select, input.answer-select').forEach(el=>el.value='');
+    document.querySelectorAll('#passageText .highlight-yellow, #passageText .highlight-green').forEach(mark=>{
+      const parent=mark.parentNode;while(mark.firstChild)parent.insertBefore(mark.firstChild,mark);mark.remove();parent.normalize();
+    });
+    $('results').classList.remove('show');$('results').replaceChildren();
+    stopTimer();remaining=initial;renderClock();updateAnswered();switchPanel('passage');
+  });
+})();
+</script>
+</body>
+</html>
